@@ -1,112 +1,162 @@
-﻿# End-Term-Project
+# Smart Travel Planner
 
-🧠 N. Krishna Chaitanya | Personal Portfolio
-🌍 Overview
+Smart Travel Planner is a portfolio-grade React application that solves a real travel planning problem: travelers often split budgets, itineraries, and important documents across notes apps, spreadsheets, chats, and email threads. This project brings those workflows into one responsive workspace with authentication, protected routes, persistent data, and CRUD features.
 
-This is my personal portfolio website, built completely using pure HTML and CSS — without JavaScript, Tailwind, or any external frameworks.
+## Problem Statement
 
-It showcases my journey as a Robotics Enthusiast, Developer, and Innovator, featuring my background, skills, projects, and ways to connect with me.
+### Who is the user?
+Students, solo travelers, families, and working professionals who need a reliable way to plan upcoming trips without losing track of costs, schedules, or required documents.
 
-The design is clean, elegant, and responsive, aimed at reflecting simplicity and creativity through code.
+### What problem does this solve?
+Trip planning is fragmented. Budgets live in spreadsheets, itinerary ideas live in chats, and passports, visas, tickets, and insurance details live somewhere else entirely. That fragmentation causes missed bookings, hidden costs, and unnecessary travel stress.
 
-✨ Features
+### Why does this matter?
+A trip is full of decisions that depend on each other. When the budget, itinerary, and documents are disconnected, people overspend, miss deadlines, or leave with incomplete paperwork. This app reduces that risk by centralizing the entire planning flow.
 
-⚡ Responsive Design – Works smoothly on all screen sizes (desktop, tablet, mobile).
+## Core Features
 
-🎨 Pure HTML + CSS – Built entirely without any JavaScript or external frameworks.
+- Authentication with protected routes
+- Dashboard with trip analytics and upcoming itinerary highlights
+- Trip CRUD with destination, date, traveler, budget, and status management
+- Budget planner with planned vs actual spend tracking
+- Itinerary manager with timeline-based activity blocks
+- Document vault for passport, visa, insurance, and booking references
+- Responsive UI for desktop and mobile
+- Persistent data using Supabase when configured
+- Local demo mode using browser storage so the project runs immediately
 
-🌑 Dark & Elegant Theme – A visually refined look with balanced color combinations.
+## Tech Stack
 
-🧩 Structured Sections –
+- React
+- TypeScript
+- Vite
+- React Router
+- Context API
+- Supabase Auth + Database + optional Storage
+- Vercel for deployment
+- Custom CSS design system
 
-Home – Quick introduction with title and tagline.
+## React Concepts Demonstrated
 
-About – Personal background, education, and journey.
+- Functional Components
+- Props and component composition
+- `useState`
+- `useEffect`
+- Conditional rendering
+- Lists and keys
+- Lifting state up
+- Controlled components
+- React Router
+- Context API
+- `useMemo`
+- `useRef`
+- `React.lazy` and `Suspense`
+- `useDeferredValue`
+- `useTransition`
 
-Skills – Divided into Technical and Non-Technical skill sets.
+## Folder Structure
 
-Projects – Embedded YouTube videos of robotics and tech creations.
+```text
+src/
+  components/
+    forms/
+    layout/
+    ui/
+  context/
+  hooks/
+  pages/
+  services/
+  utils/
+supabase/
+```
 
-Connect – Direct links to my GitHub, LinkedIn, YouTube, and more.
+## Demo Mode
 
-Footer – Custom thank-you message and personal signature.
+If Supabase environment variables are not added, the app still works in a local demo mode using `localStorage`.
 
-💡 Technologies Used
-Category	Technologies
-Languages	HTML5, CSS3
-Design	Custom CSS (No frameworks)
-Layout	Flexbox, CSS Grid
-Media Embeds	YouTube project showcases
-Hosting (Recommended)	GitHub Pages / Netlify
-🧰 How to Use
+Demo credentials:
 
-Clone this repository
+- Email: `demo@smarttravelplanner.app`
+- Password: `demo12345`
 
-git clone https://github.com/your-username/your-repo-name.git
+This helps during development and portfolio review, but for the final evaluation you should connect a real Supabase project so the backend requirement is fully satisfied.
 
+## Local Setup
 
-Open the project folder
+1. Install dependencies:
 
-cd your-repo-name
+```bash
+npm install
+```
 
+2. Copy the environment template:
 
-Run locally
-Simply open index.html (or the portfolio file) in your browser.
-No installation required — it’s pure HTML and CSS.
+```bash
+cp .env.example .env
+```
 
-🚀 Sections Breakdown
-🏠 Home
+3. Add your Supabase credentials:
 
-A hero banner introducing me as a Robotics Enthusiast & Developer.
+```env
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+VITE_SUPABASE_STORAGE_BUCKET=travel-documents
+```
 
-👨‍💻 About Me
+4. Run the app:
 
-Includes my academic journey at Scaler School of Technology (Bengaluru), interests, and personal details.
+```bash
+npm run dev
+```
 
-⚙️ My Skills
+## Supabase Setup
 
-Showcases technical expertise (HTML, CSS, JS, Java, C++) and non-technical achievements like Karate (Black Belt) and creativity.
+1. Create a new Supabase project.
+2. Open the SQL editor.
+3. Run the schema in [supabase/schema.sql](/Users/saichaitu/Desktop/Web%20Dev%20Term%203%20End%20Project/supabase/schema.sql).
+4. In Authentication settings, make sure email/password auth is enabled.
+5. If you want Google login, enable the Google provider in Supabase Auth and add your local URL and deployed Vercel URL to the allowed redirect list.
+6. For the smoothest demo, disable mandatory email confirmation unless you specifically want to showcase that flow.
+7. If you want direct document uploads, keep the storage bucket name aligned with `VITE_SUPABASE_STORAGE_BUCKET`.
 
-🧪 Projects
+## Vercel Deployment
 
-Real-world robotics and IoT-based projects like:
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Add the same environment variables from `.env`.
+4. Deploy using the default Vite build settings.
+5. The included `vercel.json` handles SPA route rewrites.
 
-Voice Controlled Robot
+## Available Scripts
 
-Obstacle Avoidance Car
+- `npm run dev` starts the local development server
+- `npm run build` creates a production build
+- `npm run preview` previews the production build locally
+- `npm run lint` checks code quality with ESLint
 
-Automatic Sanitizer Machine
+## Viva-Friendly Architecture Notes
 
-Radar System
+- `AuthContext` manages global authentication state and protected navigation.
+- `ToastContext` manages app-wide feedback messages.
+- `travelApi` switches between a live Supabase backend and a local demo store.
+- `TripsPage` handles trip CRUD and search/filter logic.
+- `TripDetailsPage` lifts state up and coordinates budget, itinerary, and document workflows.
+- `ProfilePage` doubles as an explainability page for React concepts and deployment details.
 
-Bluetooth Controlled LED
-(All with YouTube demo videos embedded directly.)
+## Suggested Demo Video Flow
 
-🤝 Let's Connect
+1. Explain the problem and target user.
+2. Show login or demo access.
+3. Create a new trip.
+4. Add a budget item.
+5. Add an itinerary block.
+6. Add a travel document.
+7. Show the dashboard summary and trip detail workspace.
+8. Explain why Supabase and React Router were chosen.
 
-Links to all major platforms — GitHub, LinkedIn, Codeforces, CodeChef, YouTube, Instagram, and more.
+## Final Submission Tips
 
-🖌️ Design Philosophy
-
-“Simplicity is the ultimate sophistication.”
-This portfolio emphasizes clean structure, elegance, and minimalism, while ensuring every section communicates value.
-Built without JavaScript — purely through the power of HTML & CSS.
-
-👤 Author
-
-N. Krishna Chaitanya
-
-Robotics Enthusiast • Developer • Innovator
-
-📍 Bengaluru, India
-🎓 Scaler School of Technology (Computer Science)
-📧 krishnachaitanya413710@gmail.com
-🌐 https://saichaitu2012.github.io/End-Term-Project/
-
-❤️ Acknowledgements
-
-Special thanks to all mentors, peers, and open-source communities who inspired me to build and refine this project.
-
-“Thank You for visiting my portfolio.”
-
-— Done by N. Krishna Chaitanya
+- Connect a real Supabase project before submission.
+- Deploy on Vercel and include the live link.
+- Practice explaining how auth, protected routes, and CRUD are implemented.
+- Be ready to point out where `useEffect`, Context API, `useMemo`, and lazy loading are used.
